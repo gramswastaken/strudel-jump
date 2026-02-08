@@ -4,7 +4,6 @@ from pathlib import Path
 import pygame
 from enum import Enum
 import numpy as np
-from collections import deque
 
 from strudeljump.entities import Player
 from strudeljump.level import Level
@@ -31,6 +30,7 @@ class Game:
         self.weak_self = weakref.proxy(self)
         self.camera = Camera(self.weak_self)
         self.player = Player(5, 5, Path())
+        self.player.game_state = self.weak_self
         self.level = Level(self.player)
         self.level.game_state = self.weak_self
         # TODO: change this
@@ -39,11 +39,20 @@ class Game:
         self.move_inputs: np.ndarray = np.array((0, 0))
 
     def _update(self) -> None:
+        self.player.update()
+        self.level.update()
+        self.camera.update(player_rect=self.player.rect)
+
+    def _render(self) -> None:
+        self.screen.fill(colors.WHITE.value)
+        self.level.show()
+        self.player.show()
+
+        # TODO: Here is where the menu would go
+
         pygame.display.update()
         self._dt = self.clock.tick(60) / 1000
         self._dt = max(0.001, min(0.1, self._dt))
-
-    def _render(self) -> None: ...
 
     def _event_check(self) -> None:
         for event in pygame.event.get():

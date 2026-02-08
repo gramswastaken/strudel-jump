@@ -38,6 +38,11 @@ class Level:
         )
         self.platforms.append(base_platform)
 
+    def show(self):
+        assert self.game_state is not None
+        for platform in self.platforms:
+            self.game_state.screen.blit(platform.img, self.game_state.camera.rect)
+
     def update(self):
         assert self.game_state is not None
 
