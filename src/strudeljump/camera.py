@@ -1,8 +1,9 @@
-import pygame
+from __future__ import annotations
 from typing_extensions import TYPE_CHECKING
+import pygame
 
-
-from strudeljump.__main__ import Game
+if TYPE_CHECKING:
+    from strudeljump.game import Game
 
 Rect = pygame.rect.Rect
 

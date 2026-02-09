@@ -1,11 +1,11 @@
-from typing import TYPE_CHECKING
+from __future__ import annotations
 import numpy as np
 from collections import deque
+from typing_extensions import TYPE_CHECKING
 import random
 
 from strudeljump.entities import (
     Player,
-    Platform,
     MovingPlatform,
     StaticPlatform,
     BrokenPlatform,
@@ -17,8 +17,7 @@ from strudeljump.config import (
 )
 
 if TYPE_CHECKING:
-    from strudeljump.__main__ import Game
-    # from strudeljump.camera import camera
+    from strudeljump.game import Game
 
 
 class Level:

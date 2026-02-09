@@ -1,3 +1,4 @@
+from __future__ import annotations
 from pathlib import Path
 from typing_extensions import TYPE_CHECKING
 from pygame import image, sprite, transform, rect
@@ -11,7 +12,7 @@ from strudeljump.config import (
 )
 
 if TYPE_CHECKING:
-    from strudeljump.__main__ import Game
+    from strudeljump.game import Game
 
 Sprite = sprite.Sprite
 
@@ -58,6 +59,8 @@ class Player(Sprite):
     def update(self):
         assert self.game_state is not None
 
+        self.periodic_boundary_check()
+
         left: bool = self.game_state.move_inputs[0]
         right: bool = self.game_state.move_inputs[1]
 
@@ -79,6 +82,13 @@ class Player(Sprite):
 
     def jump(self, jump_velocity: float = JUMP_VELOCITY):
         self.velocity_y = -jump_velocity
+
+    def periodic_boundary_check(self):
+        assert self.game_state is not None
+        if self.x < 0:
+            self.x = self.game_state.width - 10
+        if self.rect.x > self.game_state.width:
+            self.x = 10
 
     def show(self):
         assert self.game_state is not None
