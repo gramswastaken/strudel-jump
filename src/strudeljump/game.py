@@ -25,6 +25,7 @@ class Game:
         self.screen = pygame.display.set_mode((self.width, self.height))
         self.clock = pygame.time.Clock()
         self.running: bool = True
+        self.inMenu: bool = True
 
         # TODO: change this
         self.weak_self = weakref.proxy(self)
@@ -73,6 +74,7 @@ class Game:
 
     def run(self):
         while self.running:
-            self._event_check()
+            if not self.inMenu:
+                self._event_check()
             self._update()
             self._render()
